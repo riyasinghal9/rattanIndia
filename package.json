@@ -1,0 +1,27 @@
+{
+  "name": "revolt-voice-chat",
+  "version": "1.0.0",
+  "description": "Real-time voice interface using Gemini Live API replicating Revolt Motors chatbot",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "nodemon server/index.js",
+    "build": "npm install"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.5",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "@google/generative-ai": "^0.21.0",
+    "ws": "^8.18.0",
+    "multer": "^1.4.5-lts.1",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "keywords": ["voice", "ai", "gemini", "revolt-motors", "real-time"],
+  "author": "",
+  "license": "MIT"
+} 

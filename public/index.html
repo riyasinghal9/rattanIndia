@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revolt Motors - Voice Chat</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏍️</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <img src="https://www.revoltmotors.com/images/revolt-logo.svg" alt="Revolt Motors" onerror="this.style.display='none'">
+                <h1>Revolt Motors</h1>
+            </div>
+            <div class="subtitle">Voice Chat with Rev AI</div>
+        </header>
+
+        <main class="main-content">
+            <div class="chat-interface">
+                <!-- Status Display -->
+                <div class="status-panel">
+                    <div class="status-indicator" id="statusIndicator">
+                        <i class="fas fa-circle"></i>
+                        <span id="statusText">Disconnected</span>
+                    </div>
+                </div>
+
+                <!-- Audio Visualizer -->
+                <div class="audio-visualizer" id="audioVisualizer">
+                    <div class="wave-container">
+                        <div class="wave-bar" style="--delay: 0ms"></div>
+                        <div class="wave-bar" style="--delay: 100ms"></div>
+                        <div class="wave-bar" style="--delay: 200ms"></div>
+                        <div class="wave-bar" style="--delay: 300ms"></div>
+                        <div class="wave-bar" style="--delay: 400ms"></div>
+                        <div class="wave-bar" style="--delay: 500ms"></div>
+                        <div class="wave-bar" style="--delay: 600ms"></div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="controls">
+                    <button id="startBtn" class="btn btn-primary">
+                        <i class="fas fa-microphone"></i>
+                        Start Conversation
+                    </button>
+                    
+                    <button id="interruptBtn" class="btn btn-warning" disabled>
+                        <i class="fas fa-hand-paper"></i>
+                        Interrupt
+                    </button>
+                    
+                    <button id="endBtn" class="btn btn-danger" disabled>
+                        <i class="fas fa-phone-slash"></i>
+                        End Session
+                    </button>
+                </div>
+
+                <!-- Manual Input -->
+                <div class="text-input-section">
+                    <div class="input-group">
+                        <input type="text" id="textInput" placeholder="Type: 'Tell me about Revolt Motors' to test" disabled>
+                        <button id="sendTextBtn" class="btn btn-secondary" disabled>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div style="text-align: center; margin-top: 10px;">
+                        <button id="textOnlyBtn" class="btn btn-warning" disabled>
+                            <i class="fas fa-keyboard"></i>
+                            Text-Only Mode (Test)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Log -->
+                <div class="chat-log" id="chatLog">
+                    <div class="welcome-message">
+                        <h3>Welcome to Revolt Motors Voice Chat!</h3>
+                        <p>Click "Start Conversation" to begin chatting with Rev, your AI assistant. You can ask about:</p>
+                        <ul>
+                            <li>Electric motorcycles and specifications</li>
+                            <li>Revolt Motors products and features</li>
+                            <li>Sustainability and electric mobility</li>
+                            <li>Technology and innovation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Audio Elements -->
+        <audio id="audioPlayer" controls style="display: none;"></audio>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html> 
